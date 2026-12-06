@@ -16,10 +16,8 @@ using namespace std;
 using ll = long long;
 using pll = pair<ll, ll>;
 using pii = pair<int, int>;
-using mint = modint1000000007;
-//using mint = modint998244353;
+// mint は提出ファイル (Template/main.cpp) 側で決める
 /*	マクロ	*/
-//#define HEURISTIC_GRAPH
 
 #define rep(i, P, n) for (ll i = P; i < (ll)(n); i++)
 #define REP(i, P, n) for (ll i = P; i <= (ll)(n); i++)
