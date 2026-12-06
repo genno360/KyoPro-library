@@ -141,17 +141,19 @@ c.get(5, 2);  // 10
 ## combination.hpp
 
 ```cpp
-Combination comb(max_val = 700000);  // max_val 未満まで前計算
+Combination<mint> comb(max_val = 700000);  // max_val 未満まで前計算
 mint comb(n, k);   // nCk
 mint comb.P(n, k); // nPk
 mint comb.H(n, k); // nHk = (n+k-1)Ck  重複組合せ
 ```
 
-- `mint`（テンプレートで `modint1000000007` / `modint998244353` を選ぶ）で計算する。mod は素数であること。
+- `mint` は main.cpp で決めた modint の型（`modint998244353` / `modint1000000007` / `modint` など。[Template](../Template/README.md#mod-の選び方)）。mod は `max_val` より大きい素数であること。
+- 実行時 mod の `modint` を使うときは、`set_mod` を呼んでから構築する。
 - 計算量: 前計算 O(max_val)、各クエリ O(1)
 - 範囲外（`n < k`、負の値）は 0 を返す。`n` は `max_val` 未満にする（`max_val >= 2`）。
 
 ```cpp
-Combination comb(200001);
+using mint = modint998244353;
+Combination<mint> comb(200001);
 cout << comb(5, 2).val();  // 10
 ```

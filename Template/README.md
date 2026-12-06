@@ -20,7 +20,6 @@
 |`ll`|`long long`|
 |`pll` / `pii`|`pair<ll, ll>` / `pair<int, int>`|
 |`i128` / `u128`|128bit 整数（GCC/Clang は `__int128`、MSVC は `_Signed128`）|
-|`mint`|`modint1000000007`（998244353 にしたいときはコメントを切り替える）|
 
 ### マクロ
 
@@ -83,3 +82,23 @@ int main() { ... }
 ```sh
 python3 tools/bundle.py Template/main.cpp > submit.cpp
 ```
+
+### mod の選び方
+
+`mint` は template.hpp では定義していない。問題ごとに `main.cpp` で決める（ライブラリのファイルは書き換えない）。
+
+```cpp
+using mint = modint998244353;        // ひな形の既定
+using mint = modint1000000007;       // 1e9+7 の問題
+using mint = static_modint<M>;       // その他の定数 mod（M はコンパイル時定数）
+using mint = modint;                 // mod が入力で決まるとき。main の最初で mint::set_mod(M);
+```
+
+- どれも [AtCoder Library](https://github.com/atcoder/ac-library) の型。
+- mod を使うライブラリ（[Combination](../Math/combination.hpp) など）は `Combination<mint>` のように型を受け取る。
+
+### 切り替え用のマクロ
+
+|マクロ|書く場所|意味|
+|:--|:--|:--|
+|`HEURISTIC_GRAPH`|`graph.hpp` を include する**前**|`GRAPH` / `WGRAPH` を `vector` 版にする（[Graph](../Graph/README.md)）|

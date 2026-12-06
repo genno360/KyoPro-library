@@ -1,7 +1,10 @@
 #pragma once
 #include "../Template/template.hpp"
 
-struct Combination {// modint用二項係数を扱う構造体
+// modint用二項係数を扱う構造体
+// Combination<mint> comb(N); のように mint の型を指定する
+template<class mint>
+struct Combination {
 	std::vector<mint> fac, finv, inv;
 
 	// コンストラクタで最大値 (MAX) を指定してテーブルを初期化

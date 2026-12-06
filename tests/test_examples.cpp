@@ -9,6 +9,7 @@
 #include "../DataStructure/interval_set.hpp"
 #include "../String/run_length_encoding.hpp"
 #include "../Graph/graph.hpp"
+#include "../Math/combination.hpp"
 #include "../Graph/lca.hpp"
 #include "../String/compress.hpp"
 #include "../Math/cumulative_sum_2d.hpp"
@@ -74,6 +75,11 @@ int main() {
 		int N = 4; WGRAPH g(N);
 		g.add_bidir(0, 1, 5); g.add_bidir(1, 2, 2); g.add_bidir(1, 3, 7);
 		LCA lca(g, 0); CHECK(lca.wdist(2, 3) == 9); CHECK(lca.get(2, 3) == 1);
+	}
+	{
+		using mint = modint998244353;
+		Combination<mint> comb(200001);
+		CHECK(comb(5, 2).val() == 10);
 	}
 	cout << "EXAMPLES OK" << el;
 }

@@ -41,7 +41,8 @@
 int main() {
 	// --- Math ---
 	CHECK(pow_int<ll>(3, 13) == 1594323);
-	CHECK(pow_int<mint>(2, 40).val() == mint(2).pow(40).val());
+	CHECK(pow_int<modint998244353>(2, 40).val() == modint998244353(2).pow(40).val());
+	CHECK(pow_int<modint1000000007>(2, 40).val() == modint1000000007(2).pow(40).val());
 	{ auto B = cumulative_sum({ 3, 1, 4, 1, 5 }); CHECK(B.size() == 6); CHECK(B[4] - B[1] == 6); }
 	{
 		CUMSUM2D cs({ {1, 2, 3}, {4, 5, 6} });
@@ -54,7 +55,14 @@ int main() {
 	CHECK(gcd(12, 18) == 6); CHECK(gcd(7, 0) == 7); CHECK(gcd(0, 7) == 7);
 	{ auto d = to_base_m(10, 2); CHECK((d == vector<ll>{0, 1, 0, 1})); CHECK(from_base_n(2, d) == 10); CHECK((convert_base_digits(10, 16, { 5, 5, 2 }) == vector<ll>{15, 15})); }
 	{ C2 c(60); CHECK(c.get(5, 2) == 10); CHECK(c.get(60, 30) == 118264581564861424LL); CHECK(c.get(2, 5) == 0); }
-	{ Combination comb(1000); CHECK(comb(5, 2).val() == 10); CHECK(comb.P(5, 2).val() == 20); CHECK(comb.H(3, 2).val() == 6); CHECK(comb(3, 5).val() == 0); }
+	{ Combination<modint1000000007> comb(1000); CHECK(comb(5, 2).val() == 10); CHECK(comb.P(5, 2).val() == 20); CHECK(comb.H(3, 2).val() == 6); CHECK(comb(3, 5).val() == 0); }
+	{
+		Combination<modint998244353> c1(200001); Combination<modint1000000007> c2(200001);
+		CHECK(c1(200000, 100000).val() == 935629711); CHECK(c2(200000, 100000).val() == 879467333);
+		CHECK(c1(100, 50).val() == 198626801); CHECK(c2(100, 50).val() == 538992043);
+		modint::set_mod(1000003); Combination<modint> c3(1001);  // 実行時 mod
+		CHECK(c3(10, 3).val() == 120); CHECK(c3(100, 50).val() == 440004); CHECK(c3(1000, 500).val() == 175726);
+	}
 	// --- Search ---
 	CHECK(binary_search_range(0, 100, [](ll x) { return x * x >= 50; }) == 8);
 	CHECK(binary_search_range_max(0, 100, [](ll x) { return x * x <= 50; }) == 7);
